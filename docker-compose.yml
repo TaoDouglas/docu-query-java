@@ -1,0 +1,16 @@
+services:
+  docuqa:
+    image: docu-qa-java:0.1.0
+    container_name: docu-qa
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Asia/Shanghai
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # 需要代理再打開下面兩行；不用就刪掉
+      HTTP_PROXY: http://host.docker.internal:7897
+      HTTPS_PROXY: http://host.docker.internal:7897
+    volumes:
+      - ./storage:/app/storage
+      - ./index:/app/index
+    restart: unless-stopped

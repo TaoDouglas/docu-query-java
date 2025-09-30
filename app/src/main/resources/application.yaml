@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+app:
+  storageDir: ${APP_STORAGE_DIR:./storage}
+  indexDir:   ${APP_INDEX_DIR:./index}
+  qa:
+    minQueryLen: ${QA_MIN_QUERY_LEN:2}
+    defaultTopK: ${QA_DEFAULT_TOPK:5}
+  llm:
+    enabled: ${LLM_ENABLED:true}
+    provider: openai
+    model: ${OPENAI_MODEL:gpt-4o-mini}
+    apiKey: ${OPENAI_API_KEY:}
+    baseUrl: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    timeoutMs: ${OPENAI_TIMEOUT_MS:20000}
+  cors:
+    enabled: ${CORS_ENABLED:false}
+    origins: ${CORS_ORIGINS:*}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 16MB
+      max-request-size: 16MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized

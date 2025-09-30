@@ -1,0 +1,22 @@
+﻿# Java/Gradle
+.gradle/
+**/build/
+out/
+*.log
+
+# IDE
+.idea/
+*.iml
+
+# Local data & indexes
+storage/
+index/
+data/examples/*.docx
+data/examples/*.pdf
+
+# Docker
+*.tar
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+import org.gradle.api.tasks.wrapper.Wrapper
+
+tasks.named("wrapper", Wrapper) {
+    gradleVersion = "8.10.2"
+    distributionType = Wrapper.DistributionType.ALL
+    // 关键：用本地文件 URL，完全离线
+    distributionUrl = "file:///D:/gw_tmp/gradle-8.10.2-all.zip"
+    // 可选：不再校验 URL（保险起见）
+    validateDistributionUrl = false
+    networkTimeout = 60000
+}

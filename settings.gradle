@@ -1,0 +1,2 @@
+rootProject.name = 'docu-qa-java'
+include('app')
